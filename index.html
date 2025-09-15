@@ -1,171 +1,374 @@
-<!doctype html>
-<html lang="fr">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CV — Joel ZANNOU</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joel ZANNOU - Network Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
   <style>
-    :root{--accent:#0b76ef;--muted:#6b7280;--card:#ffffff;--bg:#f4f6fb}
-    *{box-sizing:border-box}
-    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#0b1220; -webkit-font-smoothing:antialiased}
-    .container{max-width:900px;margin:36px auto;padding:28px}
-    .card{background:var(--card);border-radius:14px;box-shadow:0 8px 30px rgba(12,20,40,0.08);overflow:hidden;display:grid;grid-template-columns:260px 1fr}
-    header .photo{height:180px;background:linear-gradient(135deg,var(--accent),#6dd3ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:22px}
-    .side{padding:28px;background:linear-gradient(180deg,rgba(11,118,239,0.03),transparent)}
-    .main{padding:28px}
-    h1{margin:0;font-size:22px}
-    h2{font-size:16px;margin:8px 0 14px;color:var(--muted)}
-    .muted{color:var(--muted);font-size:14px}
-    .contact{font-size:14px;margin-top:12px}
-    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef6ff;color:var(--accent);font-weight:600;margin-right:8px;margin-bottom:8px}
-    .section{margin-bottom:18px}
-    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-    .list{margin:0;padding:0;list-style:none}
-    .list li{margin-bottom:10px}
-    .job{margin-bottom:12px}
-    .job .meta{font-size:13px;color:var(--muted)}
-    .skills{display:flex;flex-wrap:wrap}
-    .skill{width:50%;margin-bottom:8px}
-    .progress{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin-top:6px}
-    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#2bc4ff)}
-    .actions{display:flex;gap:8px}
-    .btn{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid transparent}
-    .btn-primary{background:var(--accent);color:white}
-    .btn-ghost{background:transparent;border-color:#e6eefb;color:var(--accent)}
-    footer{font-size:13px;color:var(--muted);text-align:center;margin-top:16px}
-    @media (max-width:900px){.card{grid-template-columns:1fr;}.side{order:2}.main{order:1}}
-
-    /* Print-friendly */
-    @media print{
-      body{background:white}
-      .card{box-shadow:none;border-radius:0}
-      .actions{display:none}
-      a[href]:after{content:""}
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f7fa;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    h1, h2, h3 {
+      font-family: 'Montserrat', sans-serif;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    h2 {
+      font-size: 2rem;
+      border-bottom: 2px solid #3498db;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    h3 {
+      font-size: 1.5rem;
+    }
+    p {
+      margin-bottom: 15px;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    /* Navbar Styles */
+    nav {
+      background: #2c3e50;
+      color: #fff;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 2rem;
+    }
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    nav ul {
+      display: flex;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      color: #ecf0f1;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #3498db;
+    }
+    /* Section Styles */
+    section {
+      padding: 100px 20px 60px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    #home {
+      background: #3498db;
+      color: #fff;
+      padding-top: 140px;
+      text-align: center;
+    }
+    #home h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    #home p {
+      font-size: 1.2rem;
+    }
+    /* About */
+    #about p {
+      text-align: justify;
+    }
+    /* Skills */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .skill-category {
+      flex: 1 1 200px;
+      margin: 15px;
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .skill-category h3 {
+      margin-bottom: 10px;
+      color: #3498db;
+    }
+    .skill-category ul li:before {
+      content: "• ";
+      color: #3498db;
+      font-weight: bold;
+    }
+    /* Certifications */
+    #certifications ul li:before {
+      content: "✓ ";
+      color: #3498db;
+      font-weight: bold;
+    }
+    /* Experience */
+    .experience-item {
+      margin-bottom: 20px;
+    }
+    .experience-item h3 {
+      margin-bottom: 5px;
+    }
+    .experience-item span {
+      font-weight: bold;
+      color: #3498db;
+    }
+    /* Education */
+    .education-item {
+      margin-bottom: 20px;
+    }
+    .education-item h3 {
+      margin-bottom: 5px;
+    }
+    /* Projects */
+    #projects ul li {
+      margin-bottom: 10px;
+    }
+    /* Contact */
+    #contact ul li {
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav .container {
+        flex-direction: column;
+      }
+      nav ul {
+        flex-direction: column;
+        margin-top: 10px;
+      }
+      nav ul li {
+        margin: 10px 0;
+      }
+      .skills-container {
+        flex-direction: column;
+      }
+    }
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card" role="article" aria-label="CV Joel Zannou">
-      <aside class="side">
-        <div class="photo" aria-hidden="true">Joel Z.</div>
-
-        <div style="margin-top:18px">
-          <h1>Joel Zannou</h1>
-          <div class="muted">Étudiant · Master 1 Réseaux & Cybersécurité</div>
-        </div>
-
-        <div class="contact" style="margin-top:16px">
-          <div><strong>Email</strong><br><a href="mailto:your.email@example.com">joelzannou.ing@gmailcom</a></div>
-          <div style="margin-top:8px"><strong>Téléphone</strong><br><a href="tel:+33XXXXXXXXX">+33 7 62 47 92 25</a></div>
-          <div style="margin-top:8px"><strong>Localisation</strong><br>Saint-Denis, France</div>
-        </div>
-
-        <div class="section" style="margin-top:14px">
-          <div class="section-title"><strong>Compétences</strong></div>
-          <div class="skills">
-            <div class="skill">Réseaux (TCP/IP, BGP, OSPF)
-              <div class="progress"><i style="width:86%"></i></div>
-            </div>
-            <div class="skill">Sécurité & pentesting
-              <div class="progress"><i style="width:72%"></i></div>
-            </div>
-            <div class="skill">Linux & administration
-              <div class="progress"><i style="width:78%"></i></div>
-            </div>
-            <div class="skill">Cloud (bases)
-              <div class="progress"><i style="width:60%"></i></div>
-            </div>
-            <div class="skill">MATLAB & Traitement du signal
-              <div class="progress"><i style="width:70%"></i></div>
-            </div>
-            <div class="skill">Anglais (niveau débutant — pratique quotidienne)
-              <div class="progress"><i style="width:45%"></i></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <div class="section-title"><strong>Langues</strong></div>
-          <ul class="list muted">
-            <li>Français — Langue maternelle</li>
-            <li>Anglais — Débutant (en progression)</li>
-          </ul>
-        </div>
-
-        <div style="margin-top:8px">
-          <div class="pill">Disponible — Stage / Job étudiant</div>
-        </div>
-      </aside>
-
-      <main class="main">
-        <div style="display:flex;justify-content:space-between;align-items:start">
-          <div>
-            <h2>Profil</h2>
-            <p class="muted">Étudiant en Master 1 Réseaux à l'Université, je me spécialise en cloud, sécurité et administration système. Rigoureux et curieux, je recherche un stage de fin d'études ou un job étudiant pour mettre en pratique mes compétences en réseau et cybersécurité.</p>
-          </div>
-
-          <div class="actions">
-            <a class="btn btn-primary" href="javascript:window.print()">Télécharger / Imprimer</a>
-            <a class="btn btn-ghost" href="#contact">Contact rapide</a>
-          </div>
-        </div>
-
-        <section class="section">
-          <div class="section-title"><strong>Expérience</strong><span class="muted">(sélection)</span></div>
-
-          <div class="job">
-            <div style="display:flex;justify-content:space-between"><strong>Assistant TP — Réseaux (Université)</strong><span class="muted">2025 — Présent</span></div>
-            <div class="meta muted">Encadrement de séances pratiques, configuration de topologies Marionnet et vérification de services (DNS, DHCP, SSH).</div>
-          </div>
-
-          <div class="job">
-            <div style="display:flex;justify-content:space-between"><strong>Candidat — Stage Cybersécurité (setec is)</strong><span class="muted">Candidature pour janv. 2026</span></div>
-            <div class="meta muted">Stage visé : audit, sécurité réseau et développement de solutions de remédiation.</div>
-          </div>
-
-          <div class="job">
-            <div style="display:flex;justify-content:space-between"><strong>Préparateur — Deleev</strong><span class="muted">2024 — 2024</span></div>
-            <div class="meta muted">Participation à la logistique, préparation des commandes et gestion des stocks (job étudiant).</div>
-          </div>
-        </section>
-
-            </li>
-            </li>
-        <section class="section">
-            <li><strong>TP Marionnet — Sécurisation de machines</strong><div class="muted">Configuration de /etc/hosts.allow, firewall, vérification SSH, utilisation de tcpdump & John the Ripper.</div></li>
-          </ul>
-
-        <section class="section">
-          <div class="section-title"><strong>Centres d'intérêt</strong></div>
-          <p class="muted">Musique (basse — Reggae, Gospel, Zouk), visites culturelles (Arts et Métiers), programmation réseau.</p>
-        </section>
-
-        <div id="contact" class="section">
-          <div class="section-title"><strong>Contact</strong></div>
-          <p class="muted">Email : <a href="mailto:your.email@example.com">your.email@example.com</a> — Téléphone : <a href="tel:+33XXXXXXXXX">+33 X XX XX XX XX</a></p>
-        </div>
-
-        <footer>
-          Modèle statique généré — remplace les champs entre crochets et personnalise les expériences pour un CV final.
-      </main>
-
+  <nav>
+    <div class="container">
+      <div class="logo">Joel ZANNOU</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
-  </div>
+  </nav>
+
+  <section id="home">
+    <h1>Welcome!</h1>
+    <p>I'm <strong>Joel ZANNOU</strong>, a future engineer specialized in network, cloud, and cybersecurity. Currently pursuing a Master’s in Network and Computer Engineering at Université Sorbonne Paris Nord, I am seeking a 6-month final internship starting January 2026.</p>
+  </section>
+
+  <section id="about" class="fade-in">
+    <h2>About Me</h2>
+    <p>I am a dedicated Master’s student at Sorbonne Paris Nord specializing in advanced networks, cybersecurity, and cloud computing. With over 7 years of technical support experience, I have honed my problem-solving skills and developed a strong foundation in IT systems and network administration. My passion lies in designing secure and efficient network solutions while staying updated with the latest technologies and industry best practices.</p>
+  </section>
+
+  <section id="skills" class="fade-in">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <div class="skill-category">
+        <h3>Networking</h3>
+        <ul>
+          <li>LAN, WAN, VLAN, IP, NAT</li>
+          <li>RIP, OSPF, QoS, MPLS, SD-WAN</li>
+          <li>Wi-Fi, IPsec, GRE, Cloud-RAN</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>System Admin</h3>
+        <ul>
+          <li>DHCP, DNS, LDAP, NFS</li>
+          <li>Web and Mail Servers</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>Cybersecurity</h3>
+        <ul>
+          <li>Firewalls, ACLs</li>
+          <li>AWS IAM, Security Monitoring</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>Systems</h3>
+        <ul>
+          <li>Linux, Windows</li>
+          <li>VMware, VirtualBox</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>Cloud</h3>
+        <ul>
+          <li>AWS (EC2, VPC, S3, IAM)</li>
+          <li>EBS, Auto Scaling</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>Languages &amp; Tools</h3>
+        <ul>
+          <li>Python, Java, Bash</li>
+          <li>MATLAB, Packet Tracer, Wireshark</li>
+          <li>Marionnet</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="fade-in">
+    <h2>Certifications</h2>
+    <ul>
+      <li>AWS Academy Cloud Foundations</li>
+      <li>Cisco Network Academy: Network Support &amp; Security</li>
+      <li>MikroTik Certified Network Associate (MTCNA)</li>
+    </ul>
+  </section>
+
+  <section id="experience" class="fade-in">
+    <h2>Work Experience</h2>
+    <div class="experience-item">
+      <h3>Technical Support, Wirepick Inc. (Canada)</h3>
+      <span>2017 – 2024</span>
+      <ul>
+        <li>Linux system administration and platform security management.</li>
+        <li>Customer support for network services and troubleshooting.</li>
+        <li>Monitoring systems performance and documentation of processes.</li>
+      </ul>
+    </div>
+    <div class="experience-item">
+      <h3>Network Administrator, MASSAURA SARL (Cotonou, Benin)</h3>
+      <span>May 2017 – Sept 2017</span>
+      <ul>
+        <li>Maintained network equipment (routers, switches, Wi-Fi).</li>
+        <li>Ensured network security and LAN/WAN connectivity.</li>
+        <li>Provided IT support and troubleshooting.</li>
+      </ul>
+    </div>
+    <div class="experience-item">
+      <h3>Telecom Intern, OTI Télécoms (Cotonou, Benin)</h3>
+      <span>Jan 2016 – June 2016</span>
+      <ul>
+        <li>Installed and configured telecommunications equipment.</li>
+        <li>Supported network configuration for internet access.</li>
+        <li>Assisted with deployment and technical support tasks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education" class="fade-in">
+    <h2>Education</h2>
+    <div class="education-item">
+      <h3>Master in Network Engineering (3IR), Sorbonne Paris Nord</h3>
+      <span>2024 – 2026</span>
+    </div>
+    <div class="education-item">
+      <h3>Engineer’s Degree in Network &amp; Telecom, EPAC-UAC (Cotonou)</h3>
+      <span>2011 – 2016</span>
+    </div>
+  </section>
+
+  <section id="projects" class="fade-in">
+    <h2>Projects</h2>
+    <ul>
+      <li><strong>2025 - Linux Hardening &amp; Service Deployment:</strong> Hardened Linux servers and deployed services (DNS, DHCP, NFS, Web) in a virtualized network, including ACL configurations.</li>
+      <li><strong>2025 - VPN Tunnel Simulation (IPSec over GRE):</strong> Simulated a secure VPN tunnel with IPSec over GRE using Packet Tracer, implementing encryption and authentication policies.</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="fade-in">
+    <h2>Contact</h2>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:joelzannou.ing@gmail.com">joelzannou.ing@gmail.com</a></li>
+      <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/joel-zannou" target="_blank">linkedin.com/in/joel-zannou</a></li>
+      <li><strong>Phone:</strong> +33 7 62 47 92 25</li>
+      <li><strong>Location:</strong> Île-de-France, France</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Joel ZANNOU. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Add fade-in on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      const faders = document.querySelectorAll('.fade-in');
+      const options = { threshold: 0.1 };
+      const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'none';
+          appearOnScroll.unobserve(entry.target);
+        });
+      }, options);
+
+      faders.forEach(fader => {
+        appearOnScroll.observe(fader);
+      });
+    });
+  </script>
 </body>
 </html>
-        </footer>
-        </section>
-            <li style="margin-top:8px"><strong>Tunnel IPSec / GRE</strong><div class="muted">Mise en place d'un tunnel sécurisé entre routeurs (Packet Tracer).</div></li>
-            <li style="margin-top:8px"><strong>Traitement d'images — MATLAB</strong><div class="muted">Analyse et rapport étape par étape (filtrage, FFT, traitement d'images).</div></li>
-          <ul class="list">
-          <div class="section-title"><strong>Projets & TPs</strong><span class="muted">(sélection)</span></div>
-
-        </section>
-          </ul>
-              <div class="muted">À préciser selon ton parcours.</div>
-              <div style="display:flex;justify-content:space-between"><strong>Licence / DUT — (à compléter)</strong><span class="muted">Date</span></div>
-            <li style="margin-top:10px">
-              <div class="muted">Cours : Cloud, 4G/5G, sécurité des systèmes, optimisation ILP.</div>
-              <div style="display:flex;justify-content:space-between"><strong>Master 1 — Ingénierie Réseaux</strong><span class="muted">Université — 2024 — Présent</span></div>
-        <section class="section">
